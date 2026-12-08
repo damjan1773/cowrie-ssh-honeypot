@@ -1,6 +1,6 @@
 # Cowrie SSH Honeypot with ELK Dashboard
 
-An internet-facing SSH honeypot that captures real-world attack traffic and analyzes it through an Elasticsearch + Kibana pipeline. Deployed on a hardened Linux VPS, it recorded **over 10,000 attack sessions from 312 unique IP addresses in about 3.5 days**.
+An internet-facing SSH honeypot that captures real-world attack traffic and analyzes it through an Elasticsearch + Kibana pipeline. Deployed on a hardened Linux VPS, it recorded **over 10,000 attack sessions from 312 unique IP addresses**.
 
 The project covers the full pipeline: expose a decoy service, capture attacker behavior, ship the logs into a SIEM-style stack, enrich them with GeoIP, and visualize the results on a dashboard.
 

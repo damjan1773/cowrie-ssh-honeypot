@@ -1,0 +1,12 @@
+# /etc/elasticsearch/elasticsearch.yml
+# Single-node analysis box. ES is bound to localhost and reached only over an
+# SSH tunnel, so built-in security is disabled to keep the setup simple.
+# Heap is set separately in /etc/elasticsearch/jvm.options.d/heap.options
+# (-Xms1g / -Xmx1g) to fit a 4 GB server, with swap enabled as a safety net.
+
+path.data: /var/lib/elasticsearch
+path.logs: /var/log/elasticsearch
+network.host: 127.0.0.1
+http.port: 9200
+discovery.type: single-node
+xpack.security.enabled: false

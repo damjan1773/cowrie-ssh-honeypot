@@ -1,0 +1,33 @@
+# Filebeat: reads Cowrie's JSON log, enriches with GeoIP (via ES pipeline),
+# and ships to Elasticsearch into daily cowrie-* indices.
+
+filebeat.inputs:
+  - type: filestream
+    id: cowrie
+    paths:
+      - /home/cowrie/cowrie/var/log/cowrie/cowrie.json
+    parsers:
+      - ndjson:
+          target: ""          # promote Cowrie JSON fields to the event root
+          add_error_key: true
+
+processors:
+  # Use Cowrie's own event time as @timestamp (so historical events keep real times)
+  - timestamp:
+      field: "timestamp"
+      layouts:
+        - '2006-01-02T15:04:05.999999Z07:00'
+        - '2006-01-02T15:04:05Z07:00'
+      test:
+        - '2026-12-05T18:38:44.671392Z'
+  - drop_fields:
+      fields: ["agent", "ecs", "host", "log"]
+      ignore_missing: true
+
+output.elasticsearch:
+  hosts: ["http://127.0.0.1:9200"]
+  index: "cowrie-%{+yyyy.MM.dd}"
+  pipeline: "geoip-cowrie"
+
+setup.ilm.enabled: false
+setup.template.enabled: false

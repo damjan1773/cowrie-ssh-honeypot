@@ -1,0 +1,13 @@
+{
+  "_comment": "Elasticsearch ingest pipeline that adds GeoIP data (country, city, coordinates) for each attacker's src_ip. Create it with: curl -X PUT http://127.0.0.1:9200/_ingest/pipeline/geoip-cowrie -H 'Content-Type: application/json' -d @geoip-pipeline.json",
+  "description": "GeoIP enrichment for Cowrie src_ip",
+  "processors": [
+    {
+      "geoip": {
+        "field": "src_ip",
+        "target_field": "geoip",
+        "ignore_missing": true
+      }
+    }
+  ]
+}
